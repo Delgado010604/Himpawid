@@ -1,114 +1,114 @@
-2025-12-02 12:11:55.936: [INFO] VisibilityChanged: 0
-2025-12-02 12:11:56.038: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.041: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.043: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.045: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.047: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.049: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.051: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.053: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.055: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.056: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.058: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.070: [INFO] BookmarkModelLoaded, ids_reassigned: 0
-2025-12-02 12:11:56.070: [INFO] OnDoneLoading sync enabled: 0
-2025-12-02 12:11:56.076: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
-2025-12-02 12:11:56.522: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
-2025-12-02 12:11:56.563: [INFO] Primary account changed.
-2025-12-02 12:11:56.563: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
-2025-12-02 12:11:56.572: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
-2025-12-02 12:11:57.537: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
-2025-12-02 12:12:02.462: [INFO] VisibilityChanged: 1
-2025-12-02 12:12:02.737: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.739: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.739: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.740: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.740: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.740: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.740: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.741: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.741: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.741: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.741: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.742: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.742: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.742: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.742: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.743: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.743: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.743: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:02.743: [INFO] BookmarkNodeAdded, ABU: 0
-2025-12-02 12:12:03.234: [INFO] Sync initialization duration: 5331ms
-2025-12-02 12:15:43.618: [INFO] VisibilityChanged: 0
-2025-12-02 12:23:01.665: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 12:23:14.923: [INFO] Sync initialization duration: 2920ms
-2025-12-02 12:26:54.923: [INFO] VisibilityChanged: 0
-2025-12-02 12:30:38.588: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 12:30:50.108: [INFO] Sync initialization duration: 1590ms
-2025-12-02 12:34:35.134: [INFO] VisibilityChanged: 0
-2025-12-02 12:35:53.445: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 12:36:05.066: [INFO] Sync initialization duration: 1677ms
-2025-12-02 12:39:53.150: [INFO] VisibilityChanged: 0
-2025-12-02 12:45:51.457: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 12:46:03.217: [INFO] Sync initialization duration: 1806ms
-2025-12-02 12:48:55.890: [INFO] VisibilityChanged: 0
-2025-12-02 12:50:20.140: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 12:50:31.705: [INFO] Sync initialization duration: 1655ms
-2025-12-02 12:53:52.874: [INFO] VisibilityChanged: 0
-2025-12-02 13:01:04.442: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 13:01:17.474: [INFO] Sync initialization duration: 3088ms
-2025-12-02 13:02:58.279: [INFO] VisibilityChanged: 0
-2025-12-02 13:06:58.497: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 13:07:10.435: [INFO] Sync initialization duration: 1997ms
-2025-12-02 13:13:47.959: [INFO] VisibilityChanged: 0
-2025-12-02 13:20:58.484: [INFO] OnDoneLoading sync enabled: 1
-2025-12-02 13:21:10.262: [INFO] Sync initialization duration: 1848ms
-2025-12-02 13:24:31.969: [INFO] VisibilityChanged: 0
-2025-12-03 08:53:40.477: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 08:53:54.102: [INFO] Sync initialization duration: 2607ms
-2025-12-03 09:04:38.793: [INFO] VisibilityChanged: 0
-2025-12-03 09:13:04.778: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 09:13:18.530: [INFO] Sync initialization duration: 3813ms
-2025-12-03 09:20:24.277: [INFO] VisibilityChanged: 0
-2025-12-03 09:37:35.348: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 09:37:47.748: [INFO] Sync initialization duration: 2141ms
-2025-12-03 09:40:28.499: [INFO] VisibilityChanged: 0
-2025-12-03 09:50:52.933: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 09:51:05.508: [INFO] Sync initialization duration: 2541ms
-2025-12-03 09:57:50.628: [INFO] VisibilityChanged: 0
-2025-12-03 10:00:01.379: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:00:13.300: [INFO] Sync initialization duration: 1987ms
-2025-12-03 10:05:11.549: [INFO] VisibilityChanged: 0
-2025-12-03 10:10:27.450: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:10:39.857: [INFO] Sync initialization duration: 2434ms
-2025-12-03 10:11:50.719: [INFO] VisibilityChanged: 0
-2025-12-03 10:16:13.040: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:16:24.958: [INFO] Sync initialization duration: 1902ms
-2025-12-03 10:17:20.367: [INFO] VisibilityChanged: 0
-2025-12-03 10:21:56.374: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:22:08.671: [INFO] Sync initialization duration: 2314ms
-2025-12-03 10:28:18.891: [INFO] VisibilityChanged: 0
-2025-12-03 10:36:50.075: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:37:04.354: [INFO] Sync initialization duration: 3743ms
-2025-12-03 10:40:08.054: [INFO] VisibilityChanged: 0
-2025-12-03 10:47:15.052: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:47:28.150: [INFO] Sync initialization duration: 3164ms
-2025-12-03 10:51:24.247: [INFO] VisibilityChanged: 0
-2025-12-03 10:53:51.525: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 10:54:03.808: [INFO] Sync initialization duration: 2268ms
-2025-12-03 10:58:53.272: [INFO] VisibilityChanged: 0
-2025-12-03 11:01:11.941: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 11:01:24.729: [INFO] Sync initialization duration: 2773ms
-2025-12-03 11:08:31.779: [INFO] VisibilityChanged: 0
-2025-12-03 11:09:47.557: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 11:10:00.098: [INFO] Sync initialization duration: 2599ms
-2025-12-03 11:11:26.965: [INFO] VisibilityChanged: 0
-2025-12-03 12:34:47.614: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 12:35:00.165: [INFO] Sync initialization duration: 2588ms
-2025-12-03 12:36:46.345: [INFO] VisibilityChanged: 0
-2025-12-03 13:03:11.805: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 13:03:25.621: [INFO] Sync initialization duration: 3735ms
-2025-12-03 13:10:46.318: [INFO] VisibilityChanged: 0
-2025-12-03 15:18:21.071: [INFO] OnDoneLoading sync enabled: 1
-2025-12-03 15:18:33.995: [INFO] Sync initialization duration: 3018ms
-2025-12-03 15:44:55.434: [INFO] VisibilityChanged: 0
+2025-12-03 20:07:46.593: [INFO] VisibilityChanged: 0
+2025-12-03 20:07:46.985: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.987: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.988: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.989: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.990: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.991: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.992: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.993: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.994: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.996: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:46.997: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:47.008: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2025-12-03 20:07:47.008: [INFO] OnDoneLoading sync enabled: 0
+2025-12-03 20:07:47.016: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2025-12-03 20:07:48.024: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2025-12-03 20:07:48.071: [INFO] Primary account changed.
+2025-12-03 20:07:48.071: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2025-12-03 20:07:48.088: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2025-12-03 20:07:48.920: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2025-12-03 20:07:56.040: [INFO] VisibilityChanged: 1
+2025-12-03 20:07:56.377: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.379: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.380: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.380: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.381: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.382: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.382: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.383: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.383: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.384: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.384: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.384: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.384: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.385: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.385: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.385: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.385: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.386: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.386: [INFO] BookmarkNodeAdded, ABU: 0
+2025-12-03 20:07:56.814: [INFO] Sync initialization duration: 5169ms
+2025-12-03 20:11:10.316: [INFO] VisibilityChanged: 0
+2025-12-06 08:13:20.617: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 08:13:34.774: [INFO] Sync initialization duration: 3474ms
+2025-12-06 08:20:29.252: [INFO] VisibilityChanged: 0
+2025-12-06 08:27:06.452: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 08:27:18.167: [INFO] Sync initialization duration: 1810ms
+2025-12-06 08:29:01.722: [INFO] VisibilityChanged: 0
+2025-12-06 08:40:25.584: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 08:40:37.481: [INFO] Sync initialization duration: 2002ms
+2025-12-06 08:43:18.033: [INFO] VisibilityChanged: 0
+2025-12-06 08:59:15.032: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 08:59:26.980: [INFO] Sync initialization duration: 2019ms
+2025-12-06 09:07:06.709: [INFO] VisibilityChanged: 0
+2025-12-06 09:10:02.505: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 09:10:14.756: [INFO] Sync initialization duration: 1972ms
+2025-12-06 09:11:47.268: [INFO] VisibilityChanged: 0
+2025-12-06 09:37:08.984: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 09:37:21.317: [INFO] Sync initialization duration: 2427ms
+2025-12-06 09:39:26.876: [INFO] VisibilityChanged: 0
+2025-12-06 09:41:14.446: [INFO] OnDoneLoading sync enabled: 1
+2025-12-06 09:41:26.992: [INFO] Sync initialization duration: 2620ms
+2025-12-06 09:59:59.937: [INFO] VisibilityChanged: 0
+2025-12-08 15:33:27.237: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 15:33:40.105: [INFO] Sync initialization duration: 2073ms
+2025-12-08 15:43:18.248: [INFO] VisibilityChanged: 0
+2025-12-08 15:47:41.988: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 15:47:53.750: [INFO] Sync initialization duration: 1852ms
+2025-12-08 15:49:22.439: [INFO] VisibilityChanged: 0
+2025-12-08 15:52:48.562: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 15:53:00.498: [INFO] Sync initialization duration: 2097ms
+2025-12-08 15:55:23.028: [INFO] VisibilityChanged: 0
+2025-12-08 16:04:04.104: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 16:04:15.893: [INFO] Sync initialization duration: 1786ms
+2025-12-08 16:09:04.651: [INFO] VisibilityChanged: 0
+2025-12-08 16:26:08.072: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 16:26:19.853: [INFO] Sync initialization duration: 1916ms
+2025-12-08 16:36:15.729: [INFO] VisibilityChanged: 0
+2025-12-08 16:46:57.007: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 16:47:09.174: [INFO] Sync initialization duration: 2047ms
+2025-12-08 16:56:25.223: [INFO] VisibilityChanged: 0
+2025-12-08 17:09:07.259: [INFO] OnDoneLoading sync enabled: 1
+2025-12-08 17:09:18.807: [INFO] Sync initialization duration: 1692ms
+2025-12-08 17:16:00.312: [INFO] VisibilityChanged: 0
+2025-12-09 03:02:36.653: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 03:02:50.334: [INFO] Sync initialization duration: 2935ms
+2025-12-09 03:04:23.070: [INFO] VisibilityChanged: 0
+2025-12-09 03:08:46.676: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 03:08:59.100: [INFO] Sync initialization duration: 2455ms
+2025-12-09 03:14:36.911: [INFO] VisibilityChanged: 0
+2025-12-09 03:25:09.264: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 03:25:21.334: [INFO] Sync initialization duration: 2156ms
+2025-12-09 03:30:36.814: [INFO] VisibilityChanged: 0
+2025-12-09 03:43:57.256: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 03:44:09.816: [INFO] Sync initialization duration: 2510ms
+2025-12-09 03:46:01.153: [INFO] VisibilityChanged: 0
+2025-12-09 03:58:24.840: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 03:58:36.802: [INFO] Sync initialization duration: 2280ms
+2025-12-09 04:09:37.227: [INFO] VisibilityChanged: 0
+2025-12-09 04:17:37.458: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 04:17:49.660: [INFO] Sync initialization duration: 2291ms
+2025-12-09 04:28:18.394: [INFO] VisibilityChanged: 0
+2025-12-09 04:53:55.915: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 04:54:08.246: [INFO] Sync initialization duration: 2320ms
+2025-12-09 05:01:47.937: [INFO] VisibilityChanged: 0
+2025-12-09 05:04:53.830: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 05:05:06.160: [INFO] Sync initialization duration: 2435ms
+2025-12-09 05:11:38.449: [INFO] VisibilityChanged: 0
+2025-12-09 05:15:48.034: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 05:16:00.225: [INFO] Sync initialization duration: 2313ms
+2025-12-09 05:20:28.302: [INFO] VisibilityChanged: 0
+2025-12-09 05:28:12.348: [INFO] OnDoneLoading sync enabled: 1
+2025-12-09 05:28:24.652: [INFO] Sync initialization duration: 2471ms
+2025-12-09 05:30:27.908: [INFO] VisibilityChanged: 0

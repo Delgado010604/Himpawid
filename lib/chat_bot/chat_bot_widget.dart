@@ -93,8 +93,8 @@ class _ChatBotWidgetState extends State<ChatBotWidget> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.0),
                   child: Image.asset(
-                    'assets/images/himpawidLOGO.png',
-                    width: 20.0,
+                    'logo/himpawidLogo1.png',
+                    width: 40.0,
                     height: 40.0,
                     fit: BoxFit.cover,
                   ),
@@ -180,10 +180,10 @@ class _ChatBotWidgetState extends State<ChatBotWidget> {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(8.0),
                                   child: Image.asset(
-                                    'assets/images/himpawidLOGO.png',
-                                    width: 200.0,
-                                    height: 200.0,
-                                    fit: BoxFit.cover,
+                                    'logo/himpawidLogo2.png',
+                                    width: 80.0,
+                                    height: 80.0,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                               ),

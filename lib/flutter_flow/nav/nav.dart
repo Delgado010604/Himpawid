@@ -355,8 +355,8 @@ class FFRoute {
               ? Container(
                   color: FlutterFlowTheme.of(context).white,
                   child: Center(
-                    child: Image.asset(
-                      'assets/images/himpawidLOGO.png',
+                  child: Image.asset(
+                      'logo/himpawidLogo.png',
                       width: 400.0,
                       height: 400.0,
                       fit: BoxFit.cover,

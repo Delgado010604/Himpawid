@@ -14,6 +14,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'dart:async';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'home_page_model.dart';
 export 'home_page_model.dart';
 
@@ -32,6 +36,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
   late HomePageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+  Timer? _notificationTimer; // Timer for periodic notifications
 
   final animationsMap = <String, AnimationInfo>{};
 
@@ -43,6 +48,12 @@ class _HomePageWidgetState extends State<HomePageWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await actions.getLocationAndAirQuality();
+      await _initializeFCM();
+    });
+
+    // Start periodic notification generation every 3 minutes
+    _notificationTimer = Timer.periodic(Duration(minutes: 3), (timer) async {
+      await actions.generateNotification();
     });
 
     animationsMap.addAll({
@@ -119,6 +130,42 @@ class _HomePageWidgetState extends State<HomePageWidget>
         ],
       ),
     });
+  }
+
+  Future<void> _initializeFCM() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    // Request permission
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+      // Get the token
+      String? token = await messaging.getToken();
+
+      if (token != null) {
+        // Save token to Firestore for current user
+        User? user = FirebaseAuth.instance.currentUser;
+        if (user != null) {
+          await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+            'fcmToken': token,
+          }, SetOptions(merge: true));
+        }
+      }
+
+      // Handle foreground messages
+      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+        print('Got a message whilst in the foreground!');
+        print('Message data: ${message.data}');
+
+        if (message.notification != null) {
+          print('Message also contained a notification: ${message.notification}');
+        }
+      });
+    }
   }
 
   @override

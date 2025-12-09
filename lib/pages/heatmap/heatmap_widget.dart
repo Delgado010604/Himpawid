@@ -2,9 +2,13 @@ import '/flutter_flow/flutter_flow_google_map.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'dart:async';
+import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'heatmap_model.dart';
 export 'heatmap_model.dart';
 
@@ -28,6 +32,44 @@ class _HeatmapWidgetState extends State<HeatmapWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => HeatmapModel());
+
+    // Update clock every second
+    Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {
+          _model.currentTime = DateTime.now();
+        });
+      }
+    });
+
+    // Initialize with user's location
+    _initializeUserLocation();
+  }
+
+  Future<void> _initializeUserLocation() async {
+    // Get user's location
+    await actions.getLocationAndAirQuality();
+
+    if (FFAppState().latitude != 0.0 && FFAppState().longitude != 0.0) {
+      setState(() {
+        _model.googleMapsCenter = LatLng(FFAppState().latitude, FFAppState().longitude);
+      });
+
+      // Animate camera to user's location
+      final gmaps.GoogleMapController controller = await _model.googleMapsController.future;
+      controller.animateCamera(
+        gmaps.CameraUpdate.newLatLngZoom(gmaps.LatLng(FFAppState().latitude, FFAppState().longitude), 12.0),
+      );
+
+      // Update heatmap data
+      await _updateHeatmapData();
+    }
+  }
+
+  Future<void> _updateHeatmapData() async {
+    // Google Maps Air Quality heatmap tiles are handled by the map itself
+    // No need to fetch custom data points or create tile overlays
+    // The heatmap will be displayed automatically when enabled
   }
 
   @override
@@ -35,6 +77,32 @@ class _HeatmapWidgetState extends State<HeatmapWidget> {
     _model.dispose();
 
     super.dispose();
+  }
+
+  Widget _buildLegendItem(String label, Color color) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 20.0,
+          height: 20.0,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(4.0),
+          ),
+        ),
+        SizedBox(height: 4.0),
+        Text(
+          label,
+          style: FlutterFlowTheme.of(context).bodySmall.override(
+                font: GoogleFonts.manrope(
+                  fontSize: 10.0,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -66,7 +134,7 @@ class _HeatmapWidgetState extends State<HeatmapWidget> {
             },
           ),
           title: Text(
-            'MapBox Explorer',
+            'Air Quality Heatmap',
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.manrope(
                     fontWeight:
@@ -106,15 +174,72 @@ class _HeatmapWidgetState extends State<HeatmapWidget> {
           child: Column(
             mainAxisSize: MainAxisSize.max,
             children: [
+              // Real-time clock
+              Container(
+                width: double.infinity,
+                height: 50.0,
+                decoration: BoxDecoration(
+                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                ),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.access_time,
+                        color: FlutterFlowTheme.of(context).primaryText,
+                        size: 24.0,
+                      ),
+                      SizedBox(width: 8.0),
+                      Text(
+                        DateFormat('MMM dd, yyyy HH:mm:ss').format(_model.currentTime),
+                        style: FlutterFlowTheme.of(context).bodyLarge.override(
+                              font: GoogleFonts.manrope(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // Legend
+              Container(
+                width: double.infinity,
+                height: 60.0,
+                decoration: BoxDecoration(
+                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                ),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(16.0, 8.0, 16.0, 8.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildLegendItem('Good', const Color(0xFF00E400)),
+                      _buildLegendItem('Moderate', const Color(0xFFFFFF00)),
+                      _buildLegendItem('Unhealthy', const Color(0xFFFF7E00)),
+                      _buildLegendItem('Very Unhealthy', const Color(0xFFFF0000)),
+                    ],
+                  ),
+                ),
+              ),
               Expanded(
                 child: FlutterFlowGoogleMap(
                   controller: _model.googleMapsController,
-                  onCameraIdle: (latLng) => _model.googleMapsCenter = latLng,
+                  onCameraIdle: (latLng) async {
+                    _model.googleMapsCenter = latLng;
+                    await _updateHeatmapData();
+                  },
                   initialLocation: _model.googleMapsCenter ??=
-                      LatLng(37.7749, -122.4194),
+                      LatLng(FFAppState().latitude != 0.0 ? FFAppState().latitude : 37.7749,
+                             FFAppState().longitude != 0.0 ? FFAppState().longitude : -122.4194),
+                  markers: [..._model.heatmapMarkers, ..._model.heatmapPointMarkers],
                   markerColor: GoogleMarkerColor.red,
                   mapType: MapType.normal,
-                  style: GoogleMapStyle.standard,
+                  style: GoogleMapStyle.airQuality,
                   initialZoom: 12.0,
                   allowInteraction: true,
                   allowZoom: true,
@@ -124,6 +249,7 @@ class _HeatmapWidgetState extends State<HeatmapWidget> {
                   showMapToolbar: false,
                   showTraffic: false,
                   centerMapOnMarkerTap: true,
+                  tileOverlays: _model.tileOverlays,
                 ),
               ),
             ],

@@ -16,68 +16,37 @@ Future<void> generateNotification() async {
   if (aqiValue == 0 || aqiCategory.isEmpty) {
     return;
   }
-  
-  // Generate title based on AQI category
-  String title;
-  switch (aqiCategory.toLowerCase()) {
-    case 'good':
-      title = 'Good Air Quality';
-      break;
-    case 'moderate':
-      title = 'Moderate Air Quality';
-      break;
-    case 'unhealthy for sensitive groups':
-      title = 'Unhealthy for Sensitive Groups';
-      break;
-    case 'unhealthy':
-      title = 'Unhealthy Air Levels';
-      break;
-    case 'very unhealthy':
-      title = 'Very Unhealthy Air Levels';
-      break;
-    case 'hazardous':
-      title = 'Hazardous Air Quality';
-      break;
-    default:
-      title = 'Air Quality Update';
-  }
 
-  // Generate subtitle based on health advice
-  String subtitle;
-  if (healthRisk.isNotEmpty && healthRisk != 'Unknown') {
-    subtitle = healthRisk;
+  // Determine AQI label and comment based on AQI value
+  String aqiLabel;
+  String comment;
+  if (aqiValue <= 50) {
+    aqiLabel = 'Good';
+    comment = 'Air quality is good, safe to be outdoors';
+  } else if (aqiValue <= 100) {
+    aqiLabel = 'Moderate';
+    comment = 'Air quality is acceptable for most people';
+  } else if (aqiValue <= 150) {
+    aqiLabel = 'Unhealthy for Sensitive Groups';
+    comment = 'People with health conditions should limit strenuous activities';
+  } else if (aqiValue <= 200) {
+    aqiLabel = 'Unhealthy';
+    comment = 'Limit outdoor activities';
+  } else if (aqiValue <= 300) {
+    aqiLabel = 'Very Unhealthy';
+    comment = 'Avoid going outside if possible';
   } else {
-    // Fallback subtitles based on AQI category
-    switch (aqiCategory.toLowerCase()) {
-      case 'good':
-        subtitle = 'Air quality is Good (AQI $aqiValue). Enjoy the clean air!';
-        break;
-      case 'moderate':
-        subtitle = 'Air quality is Moderate (AQI $aqiValue). Unusually sensitive people should consider reducing prolonged or heavy exertion.';
-        break;
-      case 'unhealthy for sensitive groups':
-        subtitle = 'Air quality is Unhealthy for Sensitive Groups (AQI $aqiValue). Children, the elderly, and people with respiratory conditions should limit outdoor activity.';
-        break;
-      case 'unhealthy':
-        subtitle = 'Air quality is Unhealthy (AQI $aqiValue). Everyone may begin to experience health effects; members of sensitive groups may experience more serious effects.';
-        break;
-      case 'very unhealthy':
-        subtitle = 'Air quality is Very Unhealthy (AQI $aqiValue). Health alert: everyone may experience more serious health effects.';
-        break;
-      case 'hazardous':
-        subtitle = 'Air quality is Hazardous (AQI $aqiValue). Health warning of emergency conditions. The entire population is more likely to be affected.';
-        break;
-      default:
-        subtitle = 'Current AQI: $aqiValue. Check local air quality guidelines.';
-    }
+    aqiLabel = 'Hazardous';
+    comment = 'Stay indoors, air is dangerous';
   }
 
-  // Create notification data
+  // Create notification data with new structure
   final notificationData = {
-    'title': title,
-    'subtitle': subtitle,
-    'aqiValue': aqiValue,
-    'locationName': locationName.isNotEmpty ? locationName : 'Unknown Location',
+    'title': 'Himpawid System',
+    'aqiLevel': aqiValue,
+    'aqiLabel': aqiLabel,
+    'comment': comment,
+    'locationName': locationName.isNotEmpty ? locationName : 'Current Location',
     'timestamp': FieldValue.serverTimestamp(),
   };
 

@@ -92,55 +92,64 @@ Future<void> getLocationAndAirQuality() async {
 
   // Then get air quality data (only if we have coordinates)
   if (FFAppState().latitude != 0.0 && FFAppState().longitude != 0.0) {
-    final String aqiApiKey = 'e305a2a09e3309305b986b90db6cd155';
+    final String openWeatherApiKey = 'e305a2a09e3309305b986b90db6cd155';
     final double lat = FFAppState().latitude;
     final double lon = FFAppState().longitude;
 
     try {
-      final aqiUrl = 'http://api.openweathermap.org/data/2.5/air_pollution?lat=$lat&lon=$lon&appid=$aqiApiKey';
+      final aqiUrl = 'http://api.openweathermap.org/data/2.5/air_pollution?lat=$lat&lon=$lon&appid=$openWeatherApiKey';
       final response = await http.get(Uri.parse(aqiUrl));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = json.decode(response.body);
 
         if (data['list'] != null && data['list'].isNotEmpty) {
-          final airData = data['list'][0];
-          final int apiAqi = airData['main']['aqi'];
+          final airQualityData = data['list'][0];
+          final int openWeatherAqi = airQualityData['main']['aqi'] ?? 1;
 
-          // Convert OpenWeatherMap AQI (1-5) to US EPA scale representative values
+          // Convert OpenWeather AQI (1-5) to approximate EPA scale (0-500)
           int aqi;
-          String aqiCategoryLabel;
-          Color gaugeColor;
-          switch (apiAqi) {
+          switch (openWeatherAqi) {
             case 1:
-              aqi = 25;
-              aqiCategoryLabel = 'Good';
-              gaugeColor = Color(0xFF00E400); // Green
+              aqi = 25; // Good
               break;
             case 2:
-              aqi = 75;
-              aqiCategoryLabel = 'Moderate';
-              gaugeColor = Color(0xFFFFFF00); // Yellow
+              aqi = 75; // Fair
               break;
             case 3:
-              aqi = 125;
-              aqiCategoryLabel = 'Sensitive ';
-              gaugeColor = Color(0xFFFF7E00); // Orange
+              aqi = 125; // Moderate
               break;
             case 4:
-              aqi = 175;
-              aqiCategoryLabel = 'Unhealthy';
-              gaugeColor = Color(0xFFFF0000); // Red
+              aqi = 175; // Poor
               break;
             case 5:
-              aqi = 250;
-              aqiCategoryLabel = 'Very Unhealthy';
-              gaugeColor = Color(0xFF8F3F97); // Purple
+              aqi = 225; // Very Poor
               break;
             default:
-              aqi = 0;
-              aqiCategoryLabel = 'Unknown';
-              gaugeColor = Color(0xFF1B998B);
+              aqi = 25;
+          }
+
+          // Determine AQI category and color based on EPA standards
+          String aqiCategoryLabel;
+          Color gaugeColor;
+          if (aqi <= 50) {
+            aqiCategoryLabel = 'Good';
+            gaugeColor = Color(0xFF00E400); // Green
+          } else if (aqi <= 100) {
+            aqiCategoryLabel = 'Moderate';
+            gaugeColor = Color(0xFFFFFF00); // Yellow
+          } else if (aqi <= 150) {
+            aqiCategoryLabel = 'Unhealthy for Sensitive Groups';
+            gaugeColor = Color(0xFFFF7E00); // Orange
+          } else if (aqi <= 200) {
+            aqiCategoryLabel = 'Unhealthy';
+            gaugeColor = Color(0xFFFF0000); // Red
+          } else if (aqi <= 300) {
+            aqiCategoryLabel = 'Very Unhealthy';
+            gaugeColor = Color(0xFF8F3F97); // Purple
+          } else {
+            aqiCategoryLabel = 'Hazardous';
+            gaugeColor = Color(0xFF7E0023); // Maroon
           }
 
           // Calculate gauge progress: aqi / 500
@@ -150,24 +159,27 @@ Future<void> getLocationAndAirQuality() async {
           // Update app state with air quality data
           FFAppState().update(() {
             FFAppState().aqiValue = aqi;
-            FFAppState().aqiCategory = 'Air Quality Index';
+            FFAppState().aqiCategory = 'AQI';
             FFAppState().healthRisk = aqiCategoryLabel;
             FFAppState().percentages = [gaugeProgress, remaining];
             FFAppState().gaugeColor = gaugeColor;
           });
 
-          // Parse pollutants data from OpenWeatherMap API
-          final components = airData['components'];
+          // Parse pollutants data from OpenWeather Air Pollution API response
           Map<String, String> pollutantsMap = {};
+          final components = airQualityData['components'];
 
-          pollutantsMap['CO'] = components['co'].toString();
-          pollutantsMap['NO'] = components['no'].toString();
-          pollutantsMap['NO2'] = components['no2'].toString();
-          pollutantsMap['O3'] = components['o3'].toString();
-          pollutantsMap['SO2'] = components['so2'].toString();
-          pollutantsMap['PM2_5'] = components['pm2_5'].toString();
-          pollutantsMap['PM10'] = components['pm10'].toString();
-          pollutantsMap['NH3'] = components['nh3'].toString();
+          if (components != null) {
+            pollutantsMap['CO'] = components['co']?.toString() ?? '';
+            pollutantsMap['NO'] = components['no']?.toString() ?? '';
+            pollutantsMap['NO2'] = components['no2']?.toString() ?? '';
+            pollutantsMap['O3'] = components['o3']?.toString() ?? '';
+            pollutantsMap['SO2'] = components['so2']?.toString() ?? '';
+            pollutantsMap['PM2_5'] = components['pm2_5']?.toString() ?? '';
+            pollutantsMap['PM10'] = components['pm10']?.toString() ?? '';
+            pollutantsMap['NH3'] = components['nh3']?.toString() ?? '';
+          }
+
           pollutantsMap['AQI'] = aqi.toString();
 
           FFAppState().update(() {
@@ -178,10 +190,10 @@ Future<void> getLocationAndAirQuality() async {
           await generateNotification();
         }
       } else {
-       
+        print('OpenWeather Air Pollution API error: ${response.statusCode} - ${response.body}');
       }
     } catch (e) {
-      
+      print('Error fetching air quality data: $e');
     }
   }
 

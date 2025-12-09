@@ -9,6 +9,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'location_model.dart';
 export 'location_model.dart';
 
@@ -29,12 +30,20 @@ class _LocationWidgetState extends State<LocationWidget>
   final scaffoldKey = GlobalKey<ScaffoldState>();
   LatLng? currentUserLocationValue;
 
+  // Permission and loading states
+  PermissionStatus _locationPermissionStatus = PermissionStatus.denied;
+  bool _isLoadingPermission = true;
+  bool _isLoadingLocation = false;
+
   final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => LocationModel());
+
+    // Request location permission on page load
+    _requestLocationPermission();
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -46,9 +55,6 @@ class _LocationWidgetState extends State<LocationWidget>
       FFAppState().devicePaired = true;
       safeSetState(() {});
     });
-
-    getCurrentUserLocation(defaultLocation: LatLng(0.0, 0.0), cached: true)
-        .then((loc) => safeSetState(() => currentUserLocationValue = loc));
     animationsMap.addAll({
       'stackOnActionTriggerAnimation': AnimationInfo(
         trigger: AnimationTrigger.onActionTrigger,
@@ -133,20 +139,200 @@ class _LocationWidgetState extends State<LocationWidget>
     super.dispose();
   }
 
+  Future<void> _requestLocationPermission() async {
+    setState(() {
+      _isLoadingPermission = true;
+    });
+
+    PermissionStatus status = await Permission.location.request();
+    setState(() {
+      _locationPermissionStatus = status;
+      _isLoadingPermission = false;
+    });
+
+    if (status.isGranted) {
+      // Permission granted, get location
+      _getCurrentLocation();
+    } else if (status.isDenied) {
+      // Permission denied, show alert
+      _showPermissionDeniedDialog();
+    } else if (status.isPermanentlyDenied) {
+      // Permanently denied, show settings message
+      _showPermissionPermanentlyDeniedDialog();
+    }
+  }
+
+  Future<void> _getCurrentLocation() async {
+    setState(() {
+      _isLoadingLocation = true;
+    });
+
+    try {
+      LatLng? location = await getCurrentUserLocation(
+        defaultLocation: LatLng(0.0, 0.0),
+        cached: true,
+      );
+      setState(() {
+        currentUserLocationValue = location;
+        _isLoadingLocation = false;
+      });
+    } catch (e) {
+      setState(() {
+        _isLoadingLocation = false;
+      });
+      // Handle location error if needed
+      print('Error getting location: $e');
+    }
+  }
+
+  void _showPermissionDeniedDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Location Permission Required'),
+          content: Text(
+            'This app needs location access to provide air quality information. '
+            'Please grant location permission to continue.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                _requestLocationPermission(); // Try again
+              },
+              child: Text('Try Again'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                // Exit app or go back
+                Navigator.of(context).pop();
+              },
+              child: Text('Exit'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showPermissionPermanentlyDeniedDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Location Permission Required'),
+          content: Text(
+            'Location permission is permanently denied. '
+            'Please go to app settings and enable location permission to use this app.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                openAppSettings(); // Open app settings
+              },
+              child: Text('Open Settings'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                // Exit app or go back
+                Navigator.of(context).pop();
+              },
+              child: Text('Exit'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    if (currentUserLocationValue == null) {
+
+    // Show loading while requesting permission or getting location
+    if (_isLoadingPermission || (_locationPermissionStatus.isGranted && _isLoadingLocation)) {
       return Container(
         color: FlutterFlowTheme.of(context).primaryBackground,
         child: Center(
-          child: SizedBox(
-            width: 50.0,
-            height: 50.0,
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(
-                FlutterFlowTheme.of(context).primary,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 50.0,
+                height: 50.0,
+                child: CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    FlutterFlowTheme.of(context).primary,
+                  ),
+                ),
               ),
+              SizedBox(height: 16.0),
+              Text(
+                _isLoadingPermission ? 'Requesting location permission...' : 'Getting your location...',
+                style: FlutterFlowTheme.of(context).bodyMedium,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // Show permission denied message if not granted
+    if (!_locationPermissionStatus.isGranted) {
+      return Container(
+        color: FlutterFlowTheme.of(context).primaryBackground,
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.all(32.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.location_off,
+                  size: 64.0,
+                  color: FlutterFlowTheme.of(context).secondaryText,
+                ),
+                SizedBox(height: 16.0),
+                Text(
+                  'Location Access Required',
+                  style: FlutterFlowTheme.of(context).headlineSmall,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 8.0),
+                Text(
+                  'This app needs location access to provide air quality information. '
+                  'Please grant permission to continue.',
+                  style: FlutterFlowTheme.of(context).bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 24.0),
+                FFButtonWidget(
+                  onPressed: _requestLocationPermission,
+                  text: 'Grant Permission',
+                  options: FFButtonOptions(
+                    width: 200.0,
+                    height: 50.0,
+                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                    iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                    color: FlutterFlowTheme.of(context).primary,
+                    textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                      font: GoogleFonts.manrope(),
+                      color: FlutterFlowTheme.of(context).white,
+                    ),
+                    borderSide: BorderSide(
+                      color: Colors.transparent,
+                      width: 0.0,
+                    ),
+                    borderRadius: BorderRadius.circular(25.0),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -310,74 +496,13 @@ class _LocationWidgetState extends State<LocationWidget>
                                   Stack(
                                     alignment: AlignmentDirectional(0.0, 0.0),
                                     children: [
-                                      if (currentUserLocationValue != null)
-                                        RichText(
-                                          textScaler:
-                                              MediaQuery.of(context).textScaler,
-                                          text: TextSpan(
-                                            children: [
-                                              TextSpan(
-                                                text: 'searching for ',
-                                                style: TextStyle(),
-                                              ),
-                                              TextSpan(
-                                                text: currentUserLocationValue!
-                                                    .toString(),
-                                                style: FlutterFlowTheme.of(
-                                                        context)
-                                                    .labelLarge
-                                                    .override(
-                                                      font: GoogleFonts.manrope(
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelLarge
-                                                                .fontStyle,
-                                                      ),
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primary,
-                                                      fontSize: 16.0,
-                                                      letterSpacing: 0.0,
-                                                      fontWeight:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelLarge
-                                                              .fontWeight,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .labelLarge
-                                                              .fontStyle,
-                                                    ),
-                                              )
-                                            ],
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.manrope(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  fontSize: 16.0,
-                                                  letterSpacing: 0.0,
+                                      if (!FFAppState().devicePaired)
+                                        Text(
+                                          'Pairing to Location…',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.manrope(
                                                   fontWeight:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -389,12 +514,26 @@ class _LocationWidgetState extends State<LocationWidget>
                                                           .bodyMedium
                                                           .fontStyle,
                                                 ),
-                                          ),
+                                                color: FlutterFlowTheme.of(
+                                                        context)
+                                                    .secondaryText,
+                                                fontSize: 16.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ).animateOnPageLoad(animationsMap[
                                             'richTextOnPageLoadAnimation']!),
-                                      if (FFAppState().devicePaired)
+                                      if (FFAppState().devicePaired &&
+                                          currentUserLocationValue != null)
                                         Text(
-                                          'Paired!',
+                                          'Location: ${currentUserLocationValue!.latitude}, ${currentUserLocationValue!.longitude}',
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(

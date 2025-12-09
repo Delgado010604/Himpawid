@@ -20,6 +20,7 @@ enum GoogleMapStyle {
   dark,
   night,
   aubergine,
+  airQuality,
 }
 
 enum GoogleMarkerColor {
@@ -84,6 +85,7 @@ class FlutterFlowGoogleMap extends StatefulWidget {
     this.showMapToolbar = false,
     this.showTraffic = false,
     this.centerMapOnMarkerTap = false,
+    this.tileOverlays = const {},
     // Whether the map takes gesture preference over the surrounding page.
     // This is useful when the map is inside a scrolling Widget, and you want
     // the gestures within the map to not affect the surrounding page.
@@ -108,6 +110,7 @@ class FlutterFlowGoogleMap extends StatefulWidget {
   final bool showMapToolbar;
   final bool showTraffic;
   final bool centerMapOnMarkerTap;
+  final Set<TileOverlay> tileOverlays;
   final bool mapTakesGesturePreference;
 
   @override
@@ -234,6 +237,7 @@ class _FlutterFlowGoogleMapState extends State<FlutterFlowGoogleMap> {
               ),
             )
             .toSet(),
+        tileOverlays: widget.tileOverlays,
         gestureRecognizers: {
           if (mapHasGesturePreference)
             const Factory<OneSequenceGestureRecognizer>(
