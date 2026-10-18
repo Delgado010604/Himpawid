@@ -60,13 +60,21 @@ class MarkerImage {
 }
 
 class FlutterFlowMarker {
-  const FlutterFlowMarker(this.markerId, this.location, [this.onTap]);
+  const FlutterFlowMarker({
+    required this.markerId,
+    required this.location,
+    this.onTap,
+    this.markerColor,
+  });
   final String markerId;
   final latlng.LatLng location;
   final Future Function()? onTap;
+  final GoogleMarkerColor? markerColor;
 }
 
 class FlutterFlowGoogleMap extends StatefulWidget {
+  final String? customStyleString;
+
   const FlutterFlowGoogleMap({
     required this.controller,
     this.onCameraIdle,
@@ -76,6 +84,7 @@ class FlutterFlowGoogleMap extends StatefulWidget {
     this.markerImage,
     this.mapType = MapType.normal,
     this.style = GoogleMapStyle.standard,
+    this.customStyleString,
     this.initialZoom = 12,
     this.allowInteraction = true,
     this.allowZoom = true,
@@ -202,7 +211,8 @@ class _FlutterFlowGoogleMapState extends State<FlutterFlowGoogleMap> {
       child: GoogleMap(
         onMapCreated: (controller) async {
           _controller.complete(controller);
-          await controller.setMapStyle(googleMapStyleStrings[widget.style]);
+          final styleString = widget.customStyleString ?? googleMapStyleStrings[widget.style];
+          await controller.setMapStyle(styleString);
         },
         onCameraIdle: onCameraIdle,
         onCameraMove: (position) => currentMapCenter = position.target,
@@ -222,7 +232,9 @@ class _FlutterFlowGoogleMapState extends State<FlutterFlowGoogleMap> {
               (m) => Marker(
                 markerId: MarkerId(m.markerId),
                 position: m.location.toGoogleMaps(),
-                icon: _markerDescriptor ?? BitmapDescriptor.defaultMarker,
+                icon: m.markerColor != null
+                    ? BitmapDescriptor.defaultMarkerWithHue(googleMarkerColorMap[m.markerColor]!)
+                    : (_markerDescriptor ?? BitmapDescriptor.defaultMarker),
                 onTap: () async {
                   if (widget.centerMapOnMarkerTap) {
                     final controller = await _controller.future;

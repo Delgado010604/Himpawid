@@ -285,4 +285,16 @@ class FFAppState extends ChangeNotifier {
   set gaugeColor(Color value) {
     _gaugeColor = value;
   }
+
+  bool _isLoadingAQI = false;
+  bool get isLoadingAQI => _isLoadingAQI;
+  set isLoadingAQI(bool value) {
+    _isLoadingAQI = value;
+  }
+
+  String _aqiError = '';
+  String get aqiError => _aqiError;
+  set aqiError(String value) {
+    _aqiError = value;
+  }
 }

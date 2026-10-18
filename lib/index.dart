@@ -22,3 +22,4 @@ export '/terms_of_service/terms_of_service_widget.dart'
 export '/pages/profile/developer_info/developer_info_widget.dart'
     show DeveloperInfoWidget;
 export '/chat_bot/chat_bot_widget.dart' show ChatBotWidget;
+export '/pages/support/support_widget.dart' show SupportWidget;

@@ -168,6 +168,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ChatBotWidget.routeName,
           path: ChatBotWidget.routePath,
           builder: (context, params) => ChatBotWidget(),
+        ),
+        FFRoute(
+          name: SupportWidget.routeName,
+          path: SupportWidget.routePath,
+          builder: (context, params) => SupportWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

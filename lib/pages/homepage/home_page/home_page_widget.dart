@@ -18,6 +18,7 @@ import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:geolocator/geolocator.dart';
 import 'home_page_model.dart';
 export 'home_page_model.dart';
 
@@ -37,6 +38,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
   Timer? _notificationTimer; // Timer for periodic notifications
+  Timer? _aqiUpdateTimer; // Timer for periodic AQI updates
 
   final animationsMap = <String, AnimationInfo>{};
 
@@ -54,6 +56,31 @@ class _HomePageWidgetState extends State<HomePageWidget>
     // Start periodic notification generation every 3 minutes
     _notificationTimer = Timer.periodic(Duration(minutes: 3), (timer) async {
       await actions.generateNotification();
+    });
+
+    // Start periodic AQI updates every 10 minutes
+    _aqiUpdateTimer = Timer.periodic(Duration(minutes: 10), (timer) async {
+      await actions.getLocationAndAirQuality();
+    });
+
+    // Listen for significant location changes (more than 1 km)
+    Geolocator.getPositionStream(
+      locationSettings: LocationSettings(
+        accuracy: LocationAccuracy.medium,
+        distanceFilter: 1000, // 1 km
+      ),
+    ).listen((Position position) async {
+      // Check if location has changed significantly
+      double distance = Geolocator.distanceBetween(
+        FFAppState().latitude,
+        FFAppState().longitude,
+        position.latitude,
+        position.longitude,
+      );
+
+      if (distance > 1000) { // More than 1 km
+        await actions.getLocationAndAirQuality();
+      }
     });
 
     animationsMap.addAll({
@@ -146,16 +173,14 @@ class _HomePageWidgetState extends State<HomePageWidget>
       // Get the token
       String? token = await messaging.getToken();
 
-      if (token != null) {
-        // Save token to Firestore for current user
-        User? user = FirebaseAuth.instance.currentUser;
-        if (user != null) {
-          await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-            'fcmToken': token,
-          }, SetOptions(merge: true));
-        }
+      // Save token to Firestore for current user
+      User? user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          'fcmToken': token,
+        }, SetOptions(merge: true));
       }
-
+    
       // Handle foreground messages
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         print('Got a message whilst in the foreground!');
@@ -171,6 +196,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
   @override
   void dispose() {
     _model.dispose();
+    _notificationTimer?.cancel();
+    _aqiUpdateTimer?.cancel();
 
     super.dispose();
   }
@@ -478,33 +505,82 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                             ),
                                           ),
                                         ),
-                                        Align(
-                                          alignment:
-                                              AlignmentDirectional(0.0, 0.0),
-                                          child: Container(
-                                            width: MediaQuery.sizeOf(context).width * 0.8,
-                                            height: MediaQuery.sizeOf(context).width * 0.8,
-                                            child: FlutterFlowPieChart(
-                                              data: FFPieChartData(
-                                                values:
-                                                    FFAppState().percentages,
-                                                colors:
-                                                    pieChartIndexPieChartColorsList,
-                                                radius: [4.0],
-                                                borderWidth: [0.0],
-                                                borderColor: [
-                                                  FlutterFlowTheme.of(context)
-                                                      .tertiary
-                                                ],
+                                        if (FFAppState().isLoadingAQI)
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context).width * 0.8,
+                                              height: MediaQuery.sizeOf(context).width * 0.8,
+                                              child: Center(
+                                                child: CircularProgressIndicator(
+                                                  color: FlutterFlowTheme.of(context).primary,
+                                                ),
                                               ),
-                                              donutHoleRadius: 100.0,
-                                              donutHoleColor: Color(0x00000000),
-                                              sectionLabelStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .headlineSmall
+                                            ),
+                                          )
+                                        else if (FFAppState().aqiError.isNotEmpty)
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context).width * 0.8,
+                                              height: MediaQuery.sizeOf(context).width * 0.8,
+                                              child: Center(
+                                                child: Text(
+                                                  'Error loading AQI\n${FFAppState().aqiError}',
+                                                  textAlign: TextAlign.center,
+                                                  style: FlutterFlowTheme.of(context)
+                                                      .bodyMedium
                                                       .override(
-                                                        font:
-                                                            GoogleFonts.manrope(
+                                                        font: GoogleFonts.manrope(
+                                                          color: FlutterFlowTheme.of(context).error,
+                                                        ),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        else
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context).width * 0.8,
+                                              height: MediaQuery.sizeOf(context).width * 0.8,
+                                              child: FlutterFlowPieChart(
+                                                data: FFPieChartData(
+                                                  values:
+                                                      FFAppState().percentages,
+                                                  colors:
+                                                      pieChartIndexPieChartColorsList,
+                                                  radius: [4.0],
+                                                  borderWidth: [0.0],
+                                                  borderColor: [
+                                                    FlutterFlowTheme.of(context)
+                                                        .tertiary
+                                                  ],
+                                                ),
+                                                donutHoleRadius: 100.0,
+                                                donutHoleColor: Color(0x00000000),
+                                                sectionLabelStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .headlineSmall
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.manrope(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .headlineSmall
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .headlineSmall
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -516,21 +592,9 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                                   .headlineSmall
                                                                   .fontStyle,
                                                         ),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .headlineSmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .headlineSmall
-                                                                .fontStyle,
-                                                      ),
+                                              ),
                                             ),
                                           ),
-                                        ),
                                         Align(
                                           alignment:
                                               AlignmentDirectional(0.0, 0.0),

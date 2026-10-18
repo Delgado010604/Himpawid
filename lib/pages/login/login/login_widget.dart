@@ -755,9 +755,47 @@ class _LoginWidgetState extends State<LoginWidget>
                                                       .fromSTEB(
                                                           0.0, 0.0, 0.0, MediaQuery.sizeOf(context).height * 0.02),
                                                   child: FFButtonWidget(
-                                                    onPressed: () {
-                                                      print(
-                                                          'Button pressed ...');
+                                                    onPressed: () async {
+                                                      final TextEditingController emailController = TextEditingController();
+                                                      await showDialog(
+                                                        context: context,
+                                                        builder: (alertDialogContext) {
+                                                          return AlertDialog(
+                                                            title: Text('Reset Password'),
+                                                            content: TextField(
+                                                              controller: emailController,
+                                                              decoration: InputDecoration(
+                                                                labelText: 'Enter your email',
+                                                                hintText: 'email@example.com',
+                                                              ),
+                                                              keyboardType: TextInputType.emailAddress,
+                                                            ),
+                                                            actions: [
+                                                              TextButton(
+                                                                onPressed: () => Navigator.pop(alertDialogContext),
+                                                                child: Text('Cancel'),
+                                                              ),
+                                                              TextButton(
+                                                                onPressed: () async {
+                                                                  final email = emailController.text.trim();
+                                                                  if (email.isEmpty) {
+                                                                    ScaffoldMessenger.of(context).showSnackBar(
+                                                                      SnackBar(content: Text('Please enter an email address')),
+                                                                    );
+                                                                    return;
+                                                                  }
+                                                                  Navigator.pop(alertDialogContext);
+                                                                  await authManager.resetPassword(
+                                                                    email: email,
+                                                                    context: context,
+                                                                  );
+                                                                },
+                                                                child: Text('Send Reset Email'),
+                                                              ),
+                                                            ],
+                                                          );
+                                                        },
+                                                      );
                                                     },
                                                     text: 'Forgot Password',
                                                     options: FFButtonOptions(

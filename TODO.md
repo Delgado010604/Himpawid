@@ -1,13 +1,10 @@
-# TODO: Switch to OpenWeather Air Pollution API
+# TODO: Implement Invite Friends Sharing Functionality
 
-## Tasks
-- [x] Update `get_location_and_air_quality.dart` to use OpenWeather API
-  - [x] Replace Google API POST with OpenWeather GET request
-  - [x] Parse AQI from `list[0].main.aqi` and convert to EPA scale
-  - [x] Parse pollutants from `list[0].components` and map to app format
-  - [x] Remove hardcoded/default values
-- [x] Update `fetch_heatmap_aqi.dart` to use OpenWeather API
-  - [x] Replace Google API call in `_fetchAQIFromAPI` with OpenWeather
-  - [x] Use same AQI conversion for heatmap points
-- [x] Remove hardcoded "N/A" fallbacks from UI widget
-- [x] Test the changes to ensure UI updates dynamically (Code changes implemented - UI will update with live API data)
+## Completed Tasks
+- [x] Add share_plus dependency to pubspec.yaml
+- [x] Import share_plus package in profile_widget.dart
+- [x] Wrap 'Invite Friends' container with InkWell and add onTap handler to share app link
+- [x] Run flutter pub get to install dependencies
+
+## Summary
+The 'Invite Friends' button on the profile page now triggers the native share dialog when tapped, allowing users to share a link to the APK file via messaging apps, email, or social media. The selected app opens with the APK download link prefilled in the input field.

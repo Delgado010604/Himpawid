@@ -1,4 +1,2 @@
-2025/12/09-13:28:24.164 1a78 Reusing MANIFEST C:\Users\ADMINI~1\AppData\Local\Temp\flutter_tools.c47d2381\flutter_tools_chrome_device.b7142308\Default\Asset Store\assets.db/MANIFEST-000001
-2025/12/09-13:28:24.445 1a78 Recovering log #7
-2025/12/09-13:28:24.484 1a78 Reusing old log C:\Users\ADMINI~1\AppData\Local\Temp\flutter_tools.c47d2381\flutter_tools_chrome_device.b7142308\Default\Asset Store\assets.db/000007.log 
-2025/12/09-13:28:24.491 1a78 Delete type=0 #4
+2025/12/15-08:44:10.039 7478 Creating DB C:\Users\acer\AppData\Local\Temp\flutter_tools.28149de7\flutter_tools_chrome_device.7aa87445\Default\Asset Store\assets.db since it was missing.
+2025/12/15-08:44:10.196 7478 Reusing MANIFEST C:\Users\acer\AppData\Local\Temp\flutter_tools.28149de7\flutter_tools_chrome_device.7aa87445\Default\Asset Store\assets.db/MANIFEST-000001

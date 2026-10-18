@@ -8,8 +8,6 @@ class NotificationSettingsModel
 
   // State field(s) for SwitchListTile widget.
   bool? switchListTileValue1;
-  // State field(s) for SwitchListTile widget.
-  bool? switchListTileValue2;
 
   @override
   void initState(BuildContext context) {}

@@ -1,7 +1,7 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -44,7 +44,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AuthUserStreamWidget(
+      builder: (context) => Scaffold(
       key: scaffoldKey,
       backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
       appBar: PreferredSize(
@@ -157,7 +158,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(50.0),
                         child: Image.asset(
-                          'assets/images/mkProfile.jpg',
+                          'assets/images/defaultProfile.png',
                           width: 100.0,
                           height: 100.0,
                           fit: BoxFit.cover,
@@ -195,7 +196,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                     child: Text(
-                      'Email',
+                      'Name',
                       style: FlutterFlowTheme.of(context).titleMedium.override(
                             font: GoogleFonts.manrope(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -225,7 +226,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                     textCapitalization: TextCapitalization.words,
                     obscureText: false,
                     decoration: InputDecoration(
-                      labelText: 'mkArizonaB@gmail.com',
+                      labelText: currentUserDisplayName.isEmpty ? 'Enter your name' : currentUserDisplayName,
                       labelStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.manrope(
@@ -333,7 +334,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                     child: Text(
-                      'Password',
+                      'Email',
                       style: FlutterFlowTheme.of(context).titleMedium.override(
                             font: GoogleFonts.manrope(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -358,12 +359,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                   padding:
                       EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 16.0),
                   child: TextFormField(
-                    controller: _model.cityTextController,
-                    focusNode: _model.cityFocusNode,
-                    textCapitalization: TextCapitalization.words,
+                    controller: TextEditingController(text: currentUserEmail),
+                    textCapitalization: TextCapitalization.none,
                     obscureText: false,
+                    readOnly: true,
                     decoration: InputDecoration(
-                      labelText: '**************',
+                      labelText: currentUserEmail.isEmpty ? 'No email' : currentUserEmail,
                       labelStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.manrope(
@@ -451,71 +452,15 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                           lineHeight: 0.5,
                         ),
-                    validator:
-                        _model.cityTextControllerValidator.asValidator(context),
-                    inputFormatters: [
-                      if (!isAndroid && !isiOS)
-                        TextInputFormatter.withFunction((oldValue, newValue) {
-                          return TextEditingValue(
-                            selection: newValue.selection,
-                            text: newValue.text
-                                .toCapitalization(TextCapitalization.words),
-                          );
-                        }),
-                    ],
                   ),
                 ),
+
               ],
-            ),
-            Align(
-              alignment: AlignmentDirectional(0.0, 1.0),
-              child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 24.0),
-                child: FFButtonWidget(
-                  onPressed: () {
-                    print('Button pressed ...');
-                  },
-                  text: 'Save Changes',
-                  options: FFButtonOptions(
-                    width: 163.67,
-                    height: 42.9,
-                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                    iconPadding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                    color: FlutterFlowTheme.of(context).primary,
-                    textStyle:
-                        FlutterFlowTheme.of(context).titleMedium.override(
-                              font: GoogleFonts.manrope(
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .titleMedium
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .titleMedium
-                                    .fontStyle,
-                              ),
-                              color: Colors.white,
-                              fontSize: 14.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontStyle,
-                            ),
-                    elevation: 2.0,
-                    borderSide: BorderSide(
-                      color: Colors.transparent,
-                      width: 1.0,
-                    ),
-                    borderRadius: BorderRadius.circular(12.0),
-                  ),
-                ),
-              ),
-            ),
+            )
           ],
         ),
       ),
-    );
+    )
+  );
   }
 }
